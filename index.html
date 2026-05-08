@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#1B365D">
+    <title>Amawal n tmaziɣt</title>
+    
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        header {
+            background-color: #1B365D; /* Bleu profond */
+            color: white;
+            width: 100%;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1 { margin: 0; font-size: 1.5rem; }
+        .subtitle { margin: 5px 0 0 0; font-size: 0.9em; color: #cbd5e1; }
+        
+        .container {
+            width: 90%;
+            max-width: 600px;
+            margin-top: 25px;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 16px;
+            font-size: 16px;
+            border: 2px solid #ccc;
+            border-radius: 12px;
+            box-sizing: border-box;
+            margin-bottom: 20px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        input[type="text"]:focus {
+            border-color: #f59e0b; /* Jaune/Ambre */
+        }
+        .result-card {
+            background: white;
+            padding: 18px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 5px solid #16a34a; /* Vert */
+        }
+        .fr { font-weight: bold; color: #334155; }
+        .tam { color: #16a34a; font-weight: bold; font-size: 1.1em; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Amawal n tmaziɣt</h1>
+    <p class="subtitle">sɣur Tasdawit n Bgayet</p>
+</header>
+
+<div class="container">
+    <input type="text" id="searchInput" placeholder="Rechercher (Français ou Tamazight)...">
+    <div id="results"></div>
+</div>
+
+<script>
+    // Base de données extraite du document
+    const lexicon = [
+        { fr: "Abduction", tam: "Arimesli" },
+        { fr: "Abessif", tam: "Aẓan" },
+        { fr: "Ablatif", tam: "Aggugan" },
+        { fr: "Aboutir", tam: "Yemγen" },
+        { fr: "Abrégement", tam: "Asemẓi" },
+        { fr: "Abréviation", tam: "Tazegzilt" },
+        { fr: "Absence", tam: "Iba" },
+        { fr: "Absent", tam: "Amegḍal" },
+        { fr: "Actualisateur", tam: "Amegnimir" },
+        { fr: "Actualisation", tam: "Agnimir" },
+        { fr: "Actualité", tam: "Tamirt" },
+        { fr: "Actuel", tam: "Amiran" },
+        { fr: "Actuellement", tam: "Imira" },
+        { fr: "Addition", tam: "Timernit" },
+        { fr: "Adéquat", tam: "Iwatan" },
+        { fr: "Adessif", tam: "Afellan" },
+        { fr: "Adjectif", tam: "Arbib" },
+        { fr: "Adjonctif", tam: "Amesγan" }
+    ];
+
+    const searchInput = document.getElementById('searchInput');
+    const resultsDiv = document.getElementById('results');
+
+    function displayResults(query) {
+        resultsDiv.innerHTML = '';
+        
+        // Filtre de recherche bilingue
+        const filtered = lexicon.filter(word => 
+            word.fr.toLowerCase().includes(query.toLowerCase()) || 
+            word.tam.toLowerCase().includes(query.toLowerCase())
+        );
+
+        filtered.forEach(word => {
+            const div = document.createElement('div');
+            div.className = 'result-card';
+            div.innerHTML = `<span class="fr">${word.fr}</span> <span class="tam">${word.tam}</span>`;
+            resultsDiv.appendChild(div);
+        });
+    }
+
+    // Écouteur d'événement pour la saisie au clavier
+    searchInput.addEventListener('input', (e) => {
+        displayResults(e.target.value);
+    });
+
+    // Affichage initial
+    displayResults('');
+</script>
+
+</body>
+</html>
