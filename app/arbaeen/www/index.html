@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: https://ssl.gstatic.com 'unsafe-eval' 'unsafe-inline'; media-src *; img-src 'self' data: content:;">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="msapplication-tap-highlight" content="no">
+    <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+    <title>شرح الأربعين النووية لإبن عثيمين</title>
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Home Screen -->
+        <div id="home-screen" class="screen active">
+            <header>
+                <h1>شرح الأربعين النووية</h1>
+                <p class="subtitle">للعلامة محمد بن صالح العثيمين رحمه الله</p>
+            </header>
+            <main>
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="ابحث في الأحاديث...">
+                </div>
+                <div id="chapters-list"></div>
+            </main>
+        </div>
+
+        <!-- Detail Screen -->
+        <div id="detail-screen" class="screen">
+            <header>
+                <button id="back-btn" class="icon-btn">← عودة</button>
+                <h1 id="detail-title">الحديث</h1>
+                <div class="toolbar">
+                    <button id="zoom-in" class="icon-btn" title="تكبير">+</button>
+                    <button id="zoom-out" class="icon-btn" title="تصغير">-</button>
+                    <button id="bookmark-btn" class="icon-btn" title="حفظ كعلامة مرجعية">🔖</button>
+                    <button id="audio-btn" class="icon-btn" title="استماع">🔊</button>
+                    <button id="highlight-btn" class="icon-btn" title="تظليل">🖍️</button>
+                </div>
+            </header>
+            <main class="detail-content" id="detail-content">
+                <div class="hadith-text-container" id="hadith-text-container">
+                    <h2 class="section-title">نص الحديث</h2>
+                    <div id="hadith-text" class="text-content"></div>
+                </div>
+                <div class="explanation-container" id="explanation-container">
+                    <h2 class="section-title">شرح ابن عثيمين</h2>
+                    <div id="hadith-explanation" class="text-content"></div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="cordova.js"></script>
+    <script src="js/hadiths.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>
