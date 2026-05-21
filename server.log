@@ -1,0 +1,19 @@
+127.0.0.1 - - [21/May/2026 05:04:16] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [21/May/2026 05:05:45] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [21/May/2026 05:05:45] "GET /css/style.css HTTP/1.1" 200 -
+127.0.0.1 - - [21/May/2026 05:05:45] "GET /js/data.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/May/2026 05:05:45] code 404, message File not found
+127.0.0.1 - - [21/May/2026 05:05:45] "GET /cordova.js HTTP/1.1" 404 -
+127.0.0.1 - - [21/May/2026 05:05:45] "GET /js/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/May/2026 05:16:42] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [21/May/2026 05:16:42] code 404, message File not found
+127.0.0.1 - - [21/May/2026 05:16:42] "GET /cordova.js HTTP/1.1" 404 -
+127.0.0.1 - - [21/May/2026 05:16:42] "GET /css/style.css HTTP/1.1" 200 -
+127.0.0.1 - - [21/May/2026 05:16:42] "GET /js/data.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/May/2026 05:16:42] "GET /js/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/May/2026 05:18:42] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [21/May/2026 05:18:42] "GET /css/style.css HTTP/1.1" 200 -
+127.0.0.1 - - [21/May/2026 05:18:42] code 404, message File not found
+127.0.0.1 - - [21/May/2026 05:18:42] "GET /cordova.js HTTP/1.1" 404 -
+127.0.0.1 - - [21/May/2026 05:18:42] "GET /js/data.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/May/2026 05:18:42] "GET /js/app.js HTTP/1.1" 200 -
