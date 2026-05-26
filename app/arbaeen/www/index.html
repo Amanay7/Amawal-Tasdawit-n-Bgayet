@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="msapplication-tap-highlight" content="no">
+    <title>شرح الأربعين النووية لإبن عثيمين</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="app-header">
+        <h1>شرح الأربعين النووية</h1>
+        <div class="subtitle">للشيخ محمد بن صالح العثيمين</div>
+    </header>
+
+    <main id="app-content">
+        <!-- Chapters list will be loaded here initially -->
+        <div id="chapters-list" class="view-active"></div>
+
+        <!-- Hadith view will be loaded here -->
+        <div id="hadith-view" class="view-hidden">
+            <div class="controls-bar">
+                <button id="btn-back" class="btn">العودة</button>
+                <div class="tools">
+                    <button id="btn-zoom-in" class="btn" title="تكبير الخط">A+</button>
+                    <button id="btn-zoom-out" class="btn" title="تصغير الخط">A-</button>
+                    <button id="btn-bookmark" class="btn" title="حفظ العلامة">🔖</button>
+                    <button id="btn-highlight" class="btn" title="تفعيل التظليل">✏️</button>
+                </div>
+            </div>
+
+            <div id="hadith-content" class="content-container">
+                <h2 id="hadith-title"></h2>
+
+                <div class="audio-player">
+                    <audio id="audio-element" controls>
+                        <source src="" type="audio/mpeg">
+                        متصفحك لا يدعم مشغل الصوت.
+                    </audio>
+                </div>
+
+                <div class="text-section">
+                    <h3>نص الحديث:</h3>
+                    <div id="hadith-text" class="arabic-text"></div>
+                </div>
+
+                <div class="text-section">
+                    <h3>الشرح:</h3>
+                    <div id="hadith-explanation" class="arabic-text"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="cordova.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
