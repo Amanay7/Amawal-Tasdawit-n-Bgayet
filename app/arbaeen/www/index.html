@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="msapplication-tap-highlight" content="no">
+    <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <title>شرح الأربعين النووية لإبن عثيمين</title>
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header>
+            <button id="btn-back" class="hidden">رجوع</button>
+            <h1 id="app-title">شرح الأربعين النووية</h1>
+            <button id="btn-bookmarks">المفضلة</button>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="main-content">
+            <!-- List View -->
+            <div id="view-list" class="view active">
+                <ul id="chapters-list"></ul>
+            </div>
+
+            <!-- Detail View -->
+            <div id="view-detail" class="view">
+                <div class="toolbar">
+                    <button id="btn-zoom-in">تكبير +</button>
+                    <button id="btn-zoom-out">تصغير -</button>
+                    <button id="btn-highlight">تظليل النص المحدد</button>
+                    <button id="btn-bookmark-current">أضف للمفضلة</button>
+                </div>
+
+                <div class="audio-player">
+                    <audio id="audio-element" controls>
+                        <source src="" type="audio/mpeg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+                <div id="detail-content" class="content-text">
+                    <h2 id="detail-title"></h2>
+                    <div id="detail-hadith" class="text-section"></div>
+                    <h3>شرح العلامة ابن عثيمين:</h3>
+                    <div id="detail-explanation" class="text-section"></div>
+                </div>
+            </div>
+
+            <!-- Bookmarks View -->
+            <div id="view-bookmarks" class="view">
+                <h2>الأحاديث المفضلة</h2>
+                <ul id="bookmarks-list"></ul>
+            </div>
+        </main>
+    </div>
+
+    <script src="cordova.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>
