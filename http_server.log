@@ -1,0 +1,17 @@
+127.0.0.1 - - [28/May/2026 04:56:20] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [28/May/2026 05:00:22] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [28/May/2026 05:00:22] "GET /css/index.css HTTP/1.1" 200 -
+127.0.0.1 - - [28/May/2026 05:00:22] "GET /js/index.js HTTP/1.1" 200 -
+127.0.0.1 - - [28/May/2026 05:00:22] code 404, message File not found
+127.0.0.1 - - [28/May/2026 05:00:22] "GET /cordova.js HTTP/1.1" 404 -
+127.0.0.1 - - [28/May/2026 05:00:22] "GET /data.json HTTP/1.1" 200 -
+127.0.0.1 - - [28/May/2026 05:00:22] code 404, message File not found
+127.0.0.1 - - [28/May/2026 05:00:22] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [28/May/2026 05:00:23] "GET /audio/1.mp3 HTTP/1.1" 200 -
+127.0.0.1 - - [28/May/2026 05:01:00] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [28/May/2026 05:01:00] "GET /css/index.css HTTP/1.1" 200 -
+127.0.0.1 - - [28/May/2026 05:01:00] code 404, message File not found
+127.0.0.1 - - [28/May/2026 05:01:00] "GET /cordova.js HTTP/1.1" 404 -
+127.0.0.1 - - [28/May/2026 05:01:00] "GET /js/index.js HTTP/1.1" 200 -
+127.0.0.1 - - [28/May/2026 05:01:01] "GET /data.json HTTP/1.1" 200 -
+127.0.0.1 - - [28/May/2026 05:01:02] "GET /audio/1.mp3 HTTP/1.1" 200 -
