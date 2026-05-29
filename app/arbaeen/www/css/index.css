@@ -1,0 +1,191 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.  See the NOTICE file
+ * distributed with this work for additional information
+ * regarding copyright ownership.  The ASF licenses this file
+ * to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License.  You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied.  See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
+ */
+
+:root {
+    --bg-color: #f4f7f6;
+    --primary-color: #1B365D;
+    --text-color: #334155;
+    --highlight-bg: #ffeb3b;
+    --border-color: #ccc;
+    --btn-bg: #e2e8f0;
+    --btn-hover: #cbd5e1;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-color: #121212;
+        --primary-color: #1e3a8a;
+        --text-color: #e2e8f0;
+        --highlight-bg: #b45309;
+        --border-color: #334155;
+        --btn-bg: #334155;
+        --btn-hover: #475569;
+    }
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    padding-bottom: constant(safe-area-inset-bottom);
+    padding-bottom: env(safe-area-inset-bottom);
+    width: 100%;
+    height: 100%;
+}
+
+.app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 20px 0;
+    padding-top: calc(20px + env(safe-area-inset-top));
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    z-index: 10;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+header h2 {
+    margin: 5px 0 0 0;
+    font-size: 1rem;
+    color: #cbd5e1;
+    font-weight: normal;
+}
+
+main {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px;
+}
+
+/* Lists */
+#hadith-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+#hadith-list li {
+    background: var(--bg-color);
+    padding: 15px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    text-align: right;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+#hadith-list li:active {
+    background-color: var(--btn-hover);
+}
+
+/* Toolbar */
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.toolbar-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* Buttons */
+.btn {
+    background-color: var(--btn-bg);
+    color: var(--text-color);
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.btn:active {
+    background-color: var(--btn-hover);
+}
+
+.primary-btn {
+    background-color: #16a34a;
+    color: white;
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+
+.audio-btn {
+    margin-bottom: 10px;
+    display: inline-block;
+}
+
+/* Content Container (Zoomable) */
+.content-container {
+    font-size: 18px; /* Default size */
+    transition: font-size 0.2s;
+    /* Ensure text wraps and doesn't exceed view width */
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    white-space: pre-wrap;
+    width: 100%;
+}
+
+.section {
+    margin-bottom: 25px;
+    background: var(--bg-color);
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.section h3 {
+    margin-top: 0;
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 5px;
+    display: inline-block;
+}
+
+.text-content {
+    line-height: 1.6;
+}
+
+/* Highlight */
+.highlight {
+    background-color: var(--highlight-bg);
+    color: #000;
+}
