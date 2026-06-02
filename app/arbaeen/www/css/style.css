@@ -1,0 +1,154 @@
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #34495e;
+    --accent-color: #e67e22;
+    --bg-color: #f9f9f9;
+    --text-color: #333;
+    --highlight-color: #ffeb3b;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.app-header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.app-header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.header-controls button {
+    background-color: transparent;
+    border: 1px solid white;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-right: 5px;
+}
+
+.header-controls button:hover {
+    background-color: rgba(255,255,255,0.1);
+}
+
+main {
+    padding: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+h2 {
+    color: var(--secondary-color);
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 5px;
+}
+
+.list-group {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.list-group li {
+    background: white;
+    margin-bottom: 10px;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.list-group li:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+}
+
+.toolbar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.toolbar button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.toolbar button.active {
+    background-color: var(--accent-color);
+}
+
+.audio-player {
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.audio-player audio {
+    width: 100%;
+}
+
+.content-text {
+    font-size: 18px; /* Default size */
+    word-wrap: break-word; /* Essential for zoom without horizontal scroll */
+    overflow-wrap: break-word;
+    hyphens: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.content-text h3 {
+    color: var(--primary-color);
+    margin-top: 0;
+}
+
+.hadith-section, .explanation-section {
+    margin-bottom: 20px;
+}
+
+.hadith-section h4, .explanation-section h4 {
+    color: var(--accent-color);
+    margin-bottom: 10px;
+}
+
+/* Highlighting styles */
+.highlight {
+    background-color: var(--highlight-color);
+    border-radius: 3px;
+}
+
+/* Utilities */
+.view {
+    display: none;
+}
+.view.active {
+    display: block;
+}

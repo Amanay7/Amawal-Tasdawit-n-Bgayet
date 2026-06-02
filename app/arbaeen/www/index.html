@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>شرح الأربعين النووية</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="app-header">
+        <h1>شرح الأربعين النووية</h1>
+        <div class="header-controls">
+            <button id="btn-home" style="display: none;">الرئيسية</button>
+            <button id="btn-bookmarks-view">العلامات</button>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- View 1: Chapters List -->
+        <div id="view-chapters" class="view active">
+            <h2>الأحاديث</h2>
+            <ul id="chapters-list" class="list-group">
+                <!-- Chapters will be injected here -->
+            </ul>
+        </div>
+
+        <!-- View 2: Bookmarks List -->
+        <div id="view-bookmarks" class="view">
+            <h2>العلامات المرجعية</h2>
+            <ul id="bookmarks-list" class="list-group">
+                <!-- Bookmarks will be injected here -->
+            </ul>
+        </div>
+
+        <!-- View 3: Detail View -->
+        <div id="view-detail" class="view">
+            <div class="toolbar">
+                <button id="btn-zoom-in">A+</button>
+                <button id="btn-zoom-out">A-</button>
+                <button id="btn-bookmark">🔖 حفظ كعلامة</button>
+                <button id="btn-highlight-mode">🖍️ تمييز</button>
+            </div>
+
+            <div class="audio-player">
+                <audio id="audio-element" controls>
+                    <source id="audio-source" src="" type="audio/mpeg">
+                    متصفحك لا يدعم تشغيل الصوت.
+                </audio>
+            </div>
+
+            <div id="content-container" class="content-text">
+                <h3 id="detail-title"></h3>
+                <div class="hadith-section">
+                    <h4>الحديث</h4>
+                    <p id="detail-hadith"></p>
+                </div>
+                <div class="explanation-section">
+                    <h4>شرح ابن عثيمين</h4>
+                    <p id="detail-explanation"></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="cordova.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
