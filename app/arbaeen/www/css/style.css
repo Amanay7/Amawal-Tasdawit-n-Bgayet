@@ -1,0 +1,136 @@
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #34495e;
+    --accent-color: #d35400;
+    --bg-color: #fdfbf7;
+    --text-color: #333;
+    --highlight-color: rgba(255, 235, 59, 0.5);
+    --base-font-size: 18px;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif, Arial;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    font-size: var(--base-font-size);
+    line-height: 1.8;
+    word-wrap: break-word; /* Prevent horizontal scrolling */
+    overflow-x: hidden;
+}
+
+header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.2em;
+}
+
+.controls button {
+    background: transparent;
+    border: 1px solid white;
+    color: white;
+    font-size: 1.2em;
+    padding: 5px 10px;
+    margin-right: 5px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.controls button:active {
+    background-color: rgba(255,255,255,0.2);
+}
+
+main {
+    padding: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.view {
+    display: none;
+}
+
+.view.active {
+    display: block;
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+li {
+    background: white;
+    margin-bottom: 10px;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    cursor: pointer;
+    border-right: 4px solid var(--primary-color);
+    transition: background 0.2s;
+}
+
+li:active {
+    background: #f0f0f0;
+}
+
+.content-section {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+h2, h3 {
+    color: var(--secondary-color);
+}
+
+.back-btn, .bookmark-btn, .play-btn, .pause-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-bottom: 15px;
+    margin-left: 10px;
+    font-family: inherit;
+}
+
+.bookmark-btn {
+    background-color: var(--accent-color);
+}
+
+.audio-controls {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.text-content {
+    text-align: justify;
+}
+
+/* Highlighting functionality */
+::selection {
+    background: var(--highlight-color);
+}
+
+.highlighted {
+    background-color: var(--highlight-color);
+    border-radius: 2px;
+}
