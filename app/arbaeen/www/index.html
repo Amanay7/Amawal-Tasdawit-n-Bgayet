@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: gap: https://ssl.gstatic.com 'unsafe-eval'; style-src 'self' 'unsafe-inline'; media-src *; img-src 'self' data: content:;">
+    <title>شرح الأربعين النووية لابن عثيمين</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>شرح الأربعين النووية</h1>
+        <div class="controls">
+            <button id="btn-zoom-in" aria-label="تكبير الخط">+</button>
+            <button id="btn-zoom-out" aria-label="تصغير الخط">-</button>
+            <button id="btn-bookmarks" aria-label="العلامات المرجعية">🔖</button>
+        </div>
+    </header>
+
+    <main id="app-content">
+        <div id="index-view" class="view active">
+            <h2>فهرس الأحاديث</h2>
+            <ul id="hadith-list"></ul>
+        </div>
+
+        <div id="detail-view" class="view">
+            <button id="btn-back" class="back-btn">العودة للفهرس</button>
+            <button id="btn-bookmark-current" class="bookmark-btn">أضف علامة مرجعية</button>
+
+            <h2 id="detail-title"></h2>
+
+            <div class="content-section">
+                <h3>نص الحديث</h3>
+                <div class="audio-controls">
+                    <button class="play-btn" id="play-text">▶ تشغيل</button>
+                    <button class="pause-btn" id="pause-text" style="display:none;">⏸ إيقاف</button>
+                    <audio id="audio-text"></audio>
+                </div>
+                <div id="detail-text" class="text-content"></div>
+            </div>
+
+            <div class="content-section">
+                <h3>شرح ابن عثيمين</h3>
+                <div class="audio-controls">
+                    <button class="play-btn" id="play-exp">▶ تشغيل</button>
+                    <button class="pause-btn" id="pause-exp" style="display:none;">⏸ إيقاف</button>
+                    <audio id="audio-exp"></audio>
+                </div>
+                <div id="detail-exp" class="text-content"></div>
+            </div>
+        </div>
+
+        <div id="bookmarks-view" class="view">
+            <button id="btn-back-from-bookmarks" class="back-btn">العودة</button>
+            <h2>العلامات المرجعية</h2>
+            <ul id="bookmarks-list"></ul>
+        </div>
+    </main>
+
+    <script src="cordova.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
