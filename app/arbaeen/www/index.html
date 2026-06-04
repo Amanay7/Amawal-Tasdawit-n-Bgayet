@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="msapplication-tap-highlight" content="no">
+    <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" href="css/index.css">
+    <title>شرح الأربعين النووية</title>
+</head>
+<body>
+    <div class="app-container">
+        <header id="header">
+            <button id="btn-back" class="hidden">رجوع</button>
+            <h1 id="header-title">الأربعين النووية</h1>
+            <div id="controls" class="hidden">
+                <button id="btn-bookmark">🔖</button>
+                <button id="btn-zoom-out">A-</button>
+                <button id="btn-zoom-in">A+</button>
+            </div>
+        </header>
+
+        <main id="main-content">
+            <!-- List View -->
+            <div id="list-view">
+                <ul id="hadith-list">
+                    <!-- Loaded dynamically -->
+                </ul>
+            </div>
+
+            <!-- Detail View -->
+            <div id="detail-view" class="hidden">
+                <div class="audio-player">
+                    <audio id="hadith-audio" controls controlsList="nodownload"></audio>
+                </div>
+                <div class="tools-bar">
+                    <button id="btn-highlight">تفعيل التظليل (Highlight)</button>
+                    <span class="info-text">حدد النص أولاً ثم اضغط للتظليل</span>
+                </div>
+                <div id="hadith-content" class="text-content">
+                    <h2 id="detail-title"></h2>
+                    <div id="detail-text" class="hadith-text"></div>
+                    <hr>
+                    <h3>شرح ابن عثيمين رحمه الله</h3>
+                    <div id="detail-explanation" class="explanation-text"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="cordova.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>
