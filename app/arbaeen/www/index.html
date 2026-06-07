@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>شرح الأربعين النووية لإبن عثيمين</title>
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1>الأربعين النووية</h1>
+        <p>شرح العلامة ابن عثيمين رحمه الله</p>
+    </header>
+
+    <main id="main-content">
+        <!-- List View -->
+        <div id="list-view" class="view active">
+            <ul id="chapter-list">
+                <!-- Chapters injected via JS -->
+            </ul>
+        </div>
+
+        <!-- Detail View -->
+        <div id="detail-view" class="view">
+            <div class="controls">
+                <button id="btn-back"><i class="fas fa-arrow-right"></i> رجوع</button>
+                <div class="right-controls">
+                    <button id="btn-zoom-in" title="تكبير الخط"><i class="fas fa-search-plus"></i></button>
+                    <button id="btn-zoom-out" title="تصغير الخط"><i class="fas fa-search-minus"></i></button>
+                    <button id="btn-highlight" title="تظليل النص المحدد"><i class="fas fa-highlighter"></i></button>
+                    <button id="btn-bookmark" title="حفظ في العلامات المرجعية"><i class="far fa-bookmark"></i></button>
+                </div>
+            </div>
+
+            <div class="content-container">
+                <h2 id="hadith-title"></h2>
+
+                <div class="audio-player">
+                    <audio id="hadith-audio" controls>
+                        <source src="" type="audio/mpeg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+                <div class="text-section">
+                    <h3>نص الحديث:</h3>
+                    <p id="hadith-text" class="zoomable"></p>
+                </div>
+
+                <div class="text-section">
+                    <h3>الشرح (لابن عثيمين):</h3>
+                    <p id="hadith-explanation" class="zoomable"></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="cordova.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>
