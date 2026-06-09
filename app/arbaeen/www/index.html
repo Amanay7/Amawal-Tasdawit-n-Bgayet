@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <!-- Content Security Policy to allow inline styles/scripts for development but can be locked down -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: gap: https://ssl.gstatic.com 'unsafe-eval'; style-src 'self' 'unsafe-inline'; media-src *; img-src 'self' data: content:; script-src 'self' 'unsafe-inline' 'unsafe-eval';">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="msapplication-tap-highlight" content="no">
+    <title>شرح الأربعين النووية</title>
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header>
+            <div id="header-controls">
+                <button id="back-btn" class="hidden">العودة</button>
+                <h1>الأربعين النووية</h1>
+                <div class="header-actions">
+                    <button id="zoom-in-btn" class="hidden">A+</button>
+                    <button id="zoom-out-btn" class="hidden">A-</button>
+                    <button id="bookmark-btn" class="hidden">🔖</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main>
+            <!-- Home View: List of Hadiths -->
+            <div id="home-view">
+                <ul id="hadith-list">
+                    <!-- Populated by JS -->
+                </ul>
+            </div>
+
+            <!-- Detail View: Single Hadith & Explanation -->
+            <div id="detail-view" class="hidden">
+                <div id="detail-content">
+                    <h2 id="detail-title"></h2>
+
+                    <div class="audio-player">
+                        <span class="audio-label">استمع للحديث:</span>
+                        <button id="play-hadith-btn">▶ تشغيل</button>
+                    </div>
+                    <div id="detail-text" class="hadith-text content-text"></div>
+
+                    <hr>
+
+                    <h3>شرح ابن عثيمين رحمه الله</h3>
+                    <div class="audio-player">
+                        <span class="audio-label">استمع للشرح:</span>
+                        <button id="play-explanation-btn">▶ تشغيل</button>
+                    </div>
+                    <div id="detail-explanation" class="explanation-text content-text"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="cordova.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>
