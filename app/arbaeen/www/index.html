@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <!-- user-scalable=yes to allow zooming, max-scale=5.0 to limit zoom level -->
+    <title>شرح الأربعين النووية</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --highlight-color: #f1c40f;
+            --bg-color: #fdfbf7;
+            --text-color: #333;
+            --border-color: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            word-wrap: break-word; /* Crucial for zoom without horizontal scroll */
+            overflow-x: hidden; /* Prevent horizontal scroll */
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        #app-container {
+            padding: 1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hadith-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .hadith-title {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+        }
+
+        .hadith-text {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .explanation-title {
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-top: 1.5rem;
+        }
+
+        .explanation-text {
+            font-size: 1.1rem;
+            color: var(--text-color);
+        }
+
+        .audio-controls {
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #f0f4f8;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        audio {
+            width: 100%;
+        }
+
+        /* Highlighting feature */
+        ::selection {
+            background: var(--highlight-color);
+            color: #000;
+        }
+
+        .highlighted {
+            background-color: var(--highlight-color);
+            color: #000;
+            cursor: pointer;
+        }
+
+        /* Toolbar for text selection */
+        #selection-toolbar {
+            display: none;
+            position: absolute;
+            background: var(--primary-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        #selection-toolbar button {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            padding: 5px;
+        }
+
+        /* Bookmarks feature */
+        .bookmark-btn {
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            cursor: pointer;
+            float: left; /* Because RTL */
+        }
+
+        .bookmarked {
+            color: #e74c3c;
+        }
+
+        #bookmarks-panel {
+            display: none;
+            background: white;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--primary-color);
+        }
+
+        .controls-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>شرح الأربعين النووية</h1>
+        <div>للعلامة محمد بن صالح العثيمين رحمه الله</div>
+    </header>
+
+    <div id="app-container">
+        <div class="controls-header">
+            <button class="btn" onclick="toggleBookmarks()">العلامات المرجعية (Bookmarks)</button>
+        </div>
+
+        <div id="bookmarks-panel">
+            <h3>العلامات المرجعية</h3>
+            <ul id="bookmarks-list"></ul>
+        </div>
+
+        <div id="content"></div>
+    </div>
+
+    <!-- Toolbar for highlighting -->
+    <div id="selection-toolbar">
+        <button id="highlight-btn">تظليل (Highlight)</button>
+    </div>
+
+    <script>
+        let hadithsData = [];
+        const contentDiv = document.getElementById('content');
+        const bookmarksList = document.getElementById('bookmarks-list');
+        const bookmarksPanel = document.getElementById('bookmarks-panel');
+        const selectionToolbar = document.getElementById('selection-toolbar');
+
+        // State
+        let bookmarks = JSON.parse(localStorage.getItem('arbaeen_bookmarks')) || [];
+        let highlights = JSON.parse(localStorage.getItem('arbaeen_highlights')) || [];
+
+        async function loadData() {
+            try {
+                const response = await fetch('data.json');
+                const data = await response.json();
+                hadithsData = data.hadiths;
+                renderContent();
+                updateBookmarksUI();
+            } catch (error) {
+                console.error("Error loading data:", error);
+                contentDiv.innerHTML = '<p>حدث خطأ في تحميل البيانات.</p>';
+            }
+        }
+
+        function renderContent() {
+            contentDiv.innerHTML = '';
+            hadithsData.forEach(hadith => {
+                const isBookmarked = bookmarks.includes(hadith.id);
+                const card = document.createElement('div');
+                card.className = 'hadith-card';
+                card.id = `hadith-${hadith.id}`;
+
+                // Content with potentially applied highlights
+                let textHtml = applyHighlights(hadith.text, hadith.id, 'text');
+                let explanationHtml = applyHighlights(hadith.explanation, hadith.id, 'explanation');
+
+                card.innerHTML = `
+                    <button class="bookmark-btn ${isBookmarked ? 'bookmarked' : ''}" onclick="toggleBookmark(${hadith.id}, this)">
+                        ${isBookmarked ? '★' : '☆'}
+                    </button>
+                    <h2 class="hadith-title">${hadith.title}</h2>
+                    <div class="hadith-text selectable" data-id="${hadith.id}" data-type="text">${textHtml}</div>
+
+                    <div class="explanation-title">الشرح (لابن عثيمين رحمه الله):</div>
+                    <div class="explanation-text selectable" data-id="${hadith.id}" data-type="explanation">${explanationHtml}</div>
+
+                    <div class="audio-controls">
+                        <span>🔊 الاستماع:</span>
+                        <audio controls>
+                            <source src="audio/hadith_${hadith.id}.mp3" type="audio/mpeg">
+                            متصفحك لا يدعم تشغيل الصوت.
+                        </audio>
+                    </div>
+                `;
+                contentDiv.appendChild(card);
+            });
+
+            setupHighlighting();
+        }
+
+        // --- Bookmarks Feature ---
+        function toggleBookmark(id, btnElement) {
+            const index = bookmarks.indexOf(id);
+            if (index > -1) {
+                bookmarks.splice(index, 1);
+                btnElement.classList.remove('bookmarked');
+                btnElement.textContent = '☆';
+            } else {
+                bookmarks.push(id);
+                btnElement.classList.add('bookmarked');
+                btnElement.textContent = '★';
+            }
+            localStorage.setItem('arbaeen_bookmarks', JSON.stringify(bookmarks));
+            updateBookmarksUI();
+        }
+
+        function updateBookmarksUI() {
+            bookmarksList.innerHTML = '';
+            if (bookmarks.length === 0) {
+                bookmarksList.innerHTML = '<li>لا توجد علامات مرجعية.</li>';
+                return;
+            }
+            bookmarks.forEach(id => {
+                const hadith = hadithsData.find(h => h.id === id);
+                if (hadith) {
+                    const li = document.createElement('li');
+                    li.innerHTML = `<a href="#hadith-${id}" onclick="toggleBookmarks()">${hadith.title}</a>`;
+                    bookmarksList.appendChild(li);
+                }
+            });
+        }
+
+        function toggleBookmarks() {
+            bookmarksPanel.style.display = bookmarksPanel.style.display === 'none' || bookmarksPanel.style.display === '' ? 'block' : 'none';
+        }
+
+        // --- Highlighting Feature ---
+
+        let currentSelectionRange = null;
+        let currentSelectionContext = null;
+
+        function applyHighlights(text, id, type) {
+            // Very basic highlighting logic for persistence.
+            // Real robust highlighting in contenteditable/HTML is complex.
+            // This wraps saved highlighted strings in span.highlighted
+            const savedHighlights = highlights.filter(h => h.id === id && h.type === type);
+            let resultHtml = text;
+            // Sort by length descending to avoid replacing parts of already replaced strings
+            savedHighlights.sort((a, b) => b.text.length - a.text.length);
+
+            savedHighlights.forEach(h => {
+                // Escape regex chars just in case
+                const escapedText = h.text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                const regex = new RegExp(`(${escapedText})`, 'g');
+                resultHtml = resultHtml.replace(regex, `<span class="highlighted" onclick="removeHighlight('${h.text}', ${id}, '${type}')">$1</span>`);
+            });
+            return resultHtml;
+        }
+
+        function removeHighlight(text, id, type) {
+            if(confirm('هل تريد إزالة هذا التظليل؟')) {
+                highlights = highlights.filter(h => !(h.id === id && h.type === type && h.text === text));
+                localStorage.setItem('arbaeen_highlights', JSON.stringify(highlights));
+                renderContent(); // Re-render to clear
+            }
+        }
+
+        function setupHighlighting() {
+            document.addEventListener('selectionchange', () => {
+                const selection = window.getSelection();
+                if (selection.rangeCount > 0 && selection.toString().trim().length > 0) {
+                    const range = selection.getRangeAt(0);
+                    const container = range.commonAncestorContainer.nodeType === 3 ? range.commonAncestorContainer.parentNode : range.commonAncestorContainer;
+
+                    const selectableParent = container.closest('.selectable');
+                    if (selectableParent) {
+                        currentSelectionRange = range;
+                        currentSelectionContext = {
+                            id: parseInt(selectableParent.dataset.id),
+                            type: selectableParent.dataset.type,
+                            text: selection.toString().trim()
+                        };
+
+                        const rect = range.getBoundingClientRect();
+                        selectionToolbar.style.display = 'block';
+                        selectionToolbar.style.top = (window.scrollY + rect.top - 40) + 'px';
+                        selectionToolbar.style.left = rect.left + 'px';
+                        return;
+                    }
+                }
+
+                // Hide if no selection
+                selectionToolbar.style.display = 'none';
+                currentSelectionRange = null;
+            });
+
+            document.getElementById('highlight-btn').addEventListener('click', () => {
+                if (currentSelectionContext && currentSelectionContext.text) {
+                    // Check if already exists to avoid duplicates
+                    const exists = highlights.some(h =>
+                        h.id === currentSelectionContext.id &&
+                        h.type === currentSelectionContext.type &&
+                        h.text === currentSelectionContext.text
+                    );
+
+                    if (!exists) {
+                        highlights.push(currentSelectionContext);
+                        localStorage.setItem('arbaeen_highlights', JSON.stringify(highlights));
+                        renderContent(); // Re-render to show highlight
+                    }
+                }
+                selectionToolbar.style.display = 'none';
+                window.getSelection().removeAllRanges();
+            });
+
+            // Hide toolbar when clicking outside
+            document.addEventListener('mousedown', (e) => {
+                if (e.target.id !== 'highlight-btn') {
+                    selectionToolbar.style.display = 'none';
+                }
+            });
+        }
+
+        // Initialize
+        window.onload = loadData;
+    </script>
+</body>
+</html>
