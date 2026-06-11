@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- Security policy for Cordova -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: gap: https://ssl.gstatic.com 'unsafe-eval' 'unsafe-inline'; media-src *; img-src 'self' data: content:;">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="msapplication-tap-highlight" content="no">
+    <title>شرح الأربعين النووية لإبن عثيمين</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="app-header">
+        <button id="btn-menu" class="icon-btn">☰</button>
+        <h1 class="app-title">الأربعين النووية</h1>
+        <button id="btn-bookmarks-view" class="icon-btn">🔖</button>
+    </header>
+
+    <!-- Sidebar Menu (Chapter List) -->
+    <nav id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h2>الأحاديث</h2>
+            <button id="btn-close-sidebar" class="icon-btn">✖</button>
+        </div>
+        <ul id="chapter-list">
+            <!-- Dynamically populated -->
+        </ul>
+    </nav>
+    <div id="sidebar-overlay" class="overlay"></div>
+
+    <!-- Main Content Area -->
+    <main id="main-content" class="content-area">
+        <div id="loading" class="loading">جاري التحميل...</div>
+
+        <div id="hadith-view" class="hidden">
+            <div class="controls-bar">
+                <button id="btn-zoom-in" class="icon-btn" title="تكبير الخط">A+</button>
+                <button id="btn-zoom-out" class="icon-btn" title="تصغير الخط">A-</button>
+                <button id="btn-bookmark" class="icon-btn" title="حفظ كعلامة مرجعية">☆</button>
+            </div>
+
+            <h2 id="hadith-title" class="title"></h2>
+
+            <div class="text-container">
+                <div class="section-header">
+                    <h3>متن الحديث</h3>
+                    <button id="btn-play-text" class="audio-btn">▶ استماع</button>
+                </div>
+                <div id="hadith-text" class="text-body selectable"></div>
+            </div>
+
+            <div class="text-container">
+                <div class="section-header">
+                    <h3>شرح ابن عثيمين</h3>
+                    <button id="btn-play-exp" class="audio-btn">▶ استماع</button>
+                </div>
+                <div id="hadith-exp" class="text-body selectable"></div>
+            </div>
+        </div>
+
+        <div id="bookmarks-view" class="hidden">
+            <h2>العلامات المرجعية</h2>
+            <ul id="bookmarks-list">
+                <!-- Dynamically populated -->
+            </ul>
+        </div>
+    </main>
+
+    <!-- Context Menu for Highlighting -->
+    <div id="highlight-menu" class="hidden context-menu">
+        <button id="btn-highlight" class="context-btn">تمييز 🖍️</button>
+        <button id="btn-remove-highlight" class="context-btn">إزالة التمييز</button>
+    </div>
+
+    <!-- Cordova and App scripts -->
+    <script src="cordova.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
