@@ -1,0 +1,9 @@
+127.0.0.1 - - [11/Jun/2026 05:02:37] "HEAD /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [11/Jun/2026 05:02:37] "GET /data.json HTTP/1.1" 200 -
+127.0.0.1 - - [11/Jun/2026 05:32:00] "HEAD /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [11/Jun/2026 05:32:34] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [11/Jun/2026 05:32:34] "GET /css/style.css HTTP/1.1" 200 -
+127.0.0.1 - - [11/Jun/2026 05:32:34] code 404, message File not found
+127.0.0.1 - - [11/Jun/2026 05:32:34] "GET /cordova.js HTTP/1.1" 404 -
+127.0.0.1 - - [11/Jun/2026 05:32:34] "GET /js/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [11/Jun/2026 05:32:35] "GET /data.json HTTP/1.1" 200 -
