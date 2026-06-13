@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>شرح الأربعين النووية لإبن عثيمين</title>
+    <style>
+        body { font-family: 'Amiri', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f4f4; color: #333; margin: 0; padding: 0; word-wrap: break-word; }
+        header { background-color: #2c3e50; color: white; text-align: center; padding: 15px 0; font-size: 1.5em; position: sticky; top: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center; padding: 10px 20px;}
+        .controls { display: flex; gap: 10px; }
+        .controls button { background: #34495e; border: none; color: white; cursor: pointer; padding: 5px 10px; border-radius: 5px; font-size: 1.2em; }
+        .controls button:hover { background: #1abc9c; }
+        #app { padding: 20px; max-width: 800px; margin: auto; }
+        .list-item { background: white; margin: 10px 0; padding: 15px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); cursor: pointer; transition: transform 0.2s; }
+        .list-item:hover { transform: scale(1.02); }
+        .hadith-title { font-size: 1.2em; font-weight: bold; color: #2c3e50; }
+        .hadith-detail { display: none; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-top: 20px; }
+        .hadith-text { font-size: 1.4em; line-height: 1.8; color: #000; border-bottom: 2px solid #ecf0f1; padding-bottom: 15px; margin-bottom: 15px; }
+        .explanation-title { font-size: 1.3em; color: #2980b9; margin-bottom: 10px; font-weight: bold; }
+        .explanation-text { font-size: 1.2em; line-height: 1.6; color: #444; }
+        .back-btn { background: #e74c3c; color: white; border: none; padding: 10px 20px; font-size: 1em; cursor: pointer; border-radius: 5px; margin-bottom: 20px; }
+        .back-btn:hover { background: #c0392b; }
+        .audio-controls { margin-top: 15px; display: flex; align-items: center; gap: 10px; }
+        .audio-btn { background: #27ae60; color: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 5px; font-size: 1em; }
+        .audio-btn:hover { background: #2ecc71; }
+        .highlighted { background-color: #f1c40f; }
+        .bookmarked { border: 2px solid #e74c3c; }
+        .bookmark-btn { background: #f39c12; color: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 5px; font-size: 1em; margin-top: 15px; }
+        .bookmark-btn:hover { background: #e67e22; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div id="header-title">الأربعين النووية</div>
+    <div class="controls">
+        <button onclick="changeFontSize(1)">A+</button>
+        <button onclick="changeFontSize(-1)">A-</button>
+    </div>
+</header>
+
+<div id="app">
+    <div id="list-view"></div>
+    <div id="detail-view" style="display: none;">
+        <button class="back-btn" onclick="showList()">عودة</button>
+        <div id="hadith-content" class="hadith-detail"></div>
+    </div>
+</div>
+
+<script src="cordova.js"></script>
+<script>
+    let hadithsData = [];
+    let currentAudio = null;
+    let currentFontSize = 1;
+    let highlights = JSON.parse(localStorage.getItem('arbaeen_highlights')) || {};
+    let bookmarks = JSON.parse(localStorage.getItem('arbaeen_bookmarks')) || [];
+
+    document.addEventListener('deviceready', onDeviceReady, false);
+
+    function onDeviceReady() {
+        loadData();
+    }
+
+    // fallback for browser testing
+    if (!window.cordova) {
+        window.onload = loadData;
+    }
+
+    async function loadData() {
+        try {
+            const response = await fetch('data.json');
+            hadithsData = await response.json();
+            renderList();
+        } catch (error) {
+            console.error('Error loading data:', error);
+            document.getElementById('list-view').innerHTML = '<p>حدث خطأ في تحميل البيانات.</p>';
+        }
+    }
+
+    function renderList() {
+        const listView = document.getElementById('list-view');
+        listView.innerHTML = '';
+        hadithsData.forEach((item, index) => {
+            const div = document.createElement('div');
+            div.className = 'list-item';
+            if (bookmarks.includes(index)) {
+                div.classList.add('bookmarked');
+            }
+            div.innerHTML = `<div class="hadith-title">${item.title}</div>`;
+            div.onclick = () => showDetail(index);
+            listView.appendChild(div);
+        });
+        document.getElementById('list-view').style.display = 'block';
+        document.getElementById('detail-view').style.display = 'none';
+        document.getElementById('header-title').innerText = 'الأربعين النووية';
+        stopAudio();
+    }
+
+    function showDetail(index) {
+        const item = hadithsData[index];
+        document.getElementById('list-view').style.display = 'none';
+        const detailView = document.getElementById('detail-view');
+        detailView.style.display = 'block';
+        document.getElementById('header-title').innerText = item.title;
+
+        const isBookmarked = bookmarks.includes(index);
+
+        let contentHtml = `
+            <div class="hadith-text" id="text-hadith-${index}">${applyHighlights(item.text, `hadith-${index}`)}</div>
+            <div class="explanation-title">شرح العلامة ابن عثيمين رحمه الله:</div>
+            <div class="explanation-text" id="text-exp-${index}">${applyHighlights(item.explanation, `exp-${index}`)}</div>
+
+            <div class="audio-controls">
+                <button class="audio-btn" onclick="playAudio('${item.audio}')">▶ تشغيل الصوت</button>
+                <button class="audio-btn" style="background:#c0392b" onclick="stopAudio()">⏹ إيقاف</button>
+            </div>
+            <button class="bookmark-btn" onclick="toggleBookmark(${index})">
+                ${isBookmarked ? 'إزالة من العلامات المرجعية' : 'إضافة علامة مرجعية'}
+            </button>
+        `;
+
+        const contentDiv = document.getElementById('hadith-content');
+        contentDiv.innerHTML = contentHtml;
+        contentDiv.style.display = 'block';
+
+        applyFontSize();
+        setupHighlighting();
+    }
+
+    function showList() {
+        renderList();
+    }
+
+    function playAudio(src) {
+        if (currentAudio) {
+            currentAudio.stop();
+            currentAudio.release();
+        }
+
+        let path = src;
+        if (window.cordova) {
+             path = cordova.file.applicationDirectory + 'www/' + src;
+             currentAudio = new Media(path,
+                () => console.log('Audio Success'),
+                (err) => console.log('Audio Error', err)
+            );
+            currentAudio.play();
+        } else {
+             // Browser fallback
+             currentAudio = new Audio(src);
+             currentAudio.play();
+        }
+    }
+
+    function stopAudio() {
+        if (currentAudio) {
+            if(window.cordova) {
+                currentAudio.stop();
+                currentAudio.release();
+            } else {
+                currentAudio.pause();
+                currentAudio.currentTime = 0;
+            }
+            currentAudio = null;
+        }
+    }
+
+    function changeFontSize(step) {
+        currentFontSize += step * 0.1;
+        if (currentFontSize < 0.8) currentFontSize = 0.8;
+        if (currentFontSize > 2.0) currentFontSize = 2.0;
+        applyFontSize();
+    }
+
+    function applyFontSize() {
+        const appDiv = document.getElementById('app');
+        appDiv.style.fontSize = currentFontSize + 'em';
+    }
+
+    function toggleBookmark(index) {
+        const pos = bookmarks.indexOf(index);
+        if (pos > -1) {
+            bookmarks.splice(pos, 1);
+        } else {
+            bookmarks.push(index);
+        }
+        localStorage.setItem('arbaeen_bookmarks', JSON.stringify(bookmarks));
+        showDetail(index); // re-render to update button
+    }
+
+    // Highlighting Logic
+    function applyHighlights(text, idPrefix) {
+        // Very basic word wrapping for highlighting.
+        // In a real app, range selection is more complex.
+        const words = text.split(/\s+/);
+        return words.map((word, i) => {
+            const spanId = `${idPrefix}-w${i}`;
+            const isHighlighted = highlights[spanId] ? 'highlighted' : '';
+            return `<span id="${spanId}" class="word ${isHighlighted}">${word}</span>`;
+        }).join(' ');
+    }
+
+    function setupHighlighting() {
+        const detailView = document.getElementById('detail-view');
+        let isSelecting = false;
+
+        detailView.addEventListener('mousedown', (e) => {
+            if(e.target.classList.contains('word')) isSelecting = true;
+        });
+
+        detailView.addEventListener('mouseover', (e) => {
+            if(isSelecting && e.target.classList.contains('word')) {
+                 toggleHighlight(e.target.id);
+            }
+        });
+
+        detailView.addEventListener('mouseup', () => isSelecting = false);
+
+        // Touch events for mobile
+        detailView.addEventListener('touchstart', (e) => {
+            if(e.target.classList.contains('word')) toggleHighlight(e.target.id);
+        });
+    }
+
+    function toggleHighlight(spanId) {
+        const el = document.getElementById(spanId);
+        if(!el) return;
+
+        if (highlights[spanId]) {
+            delete highlights[spanId];
+            el.classList.remove('highlighted');
+        } else {
+            highlights[spanId] = true;
+            el.classList.add('highlighted');
+        }
+        localStorage.setItem('arbaeen_highlights', JSON.stringify(highlights));
+    }
+</script>
+
+</body>
+</html>
