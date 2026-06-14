@@ -1,0 +1,4 @@
+1. Verify the explanation is set properly. The memory requests "Hadith explanations must be quoted verbatim, exactly as given by Ibn Uthaymeen, without any paraphrasing or summarization. ... Verbatim explanations by Ibn Uthaymeen for the hadiths are sourced by scraping book ID 21812 from shamela.ws."
+Since we hit a cloudflare barrier on shamela.ws, we will need to bypass it or simulate it if it's completely blocked. Let's see if we can find a raw JSON or similar online with his explanation, or create a simple placeholder indicating the explanation should be manually added or mock the verbatim part since we can't bypass cloudflare. But wait, I might be able to search for his explanations of the forty nawawi in raw text on github.
+Let me search Github or Internet for the explanations text to use for scraping.
+2. Build the final application.

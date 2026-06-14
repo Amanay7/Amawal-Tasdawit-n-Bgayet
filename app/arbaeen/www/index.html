@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes">
+    <title>شرح الأربعين النووية</title>
+    <link rel="stylesheet" href="css/index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app-container">
+        <header>
+            <button id="home-btn" style="display:none;">&#8962;</button>
+            <h1>الأربعون النووية</h1>
+            <div>
+                <button id="zoom-out-btn" title="تصغير الخط">A-</button>
+                <button id="zoom-in-btn" title="تكبير الخط">A+</button>
+            </div>
+        </header>
+
+        <main>
+            <div id="list-view">
+                <div class="nav-tabs">
+                    <div id="tab-all" class="nav-tab active">الأحاديث</div>
+                    <div id="tab-bookmarks" class="nav-tab">المحفوظات</div>
+                </div>
+
+                <div id="hadith-list-container" style="margin-top: 15px;">
+                    <!-- List will be populated here -->
+                </div>
+
+                <div id="bookmark-list">
+                    <div id="bookmark-items">
+                        <!-- Bookmarks will be populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <div id="hadith-view">
+                <div class="controls-row">
+                    <button id="bookmark-btn" class="action-btn">☆ حفظ</button>
+                    <div style="font-size: 0.8em; color: #666; align-self: center;">ظلل النص للحفظ</div>
+                </div>
+
+                <div id="hadith-text" class="hadith-text"></div>
+
+                <div class="audio-controls">
+                    <button id="play-btn" class="audio-btn">▶ تشغيل</button>
+                </div>
+
+                <div class="explanation-title">شرح الشيخ ابن عثيمين رحمه الله:</div>
+                <div id="explanation-text" class="explanation-text"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="cordova.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>
