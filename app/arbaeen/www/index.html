@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="msapplication-tap-highlight" content="no">
+    <!-- Viewport configuration for text zooming but fitting window -->
+    <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+    <link rel="stylesheet" href="css/index.css">
+    <title>شرح الأربعين النووية</title>
+</head>
+<body>
+    <div id="app">
+        <div class="header">
+            <button id="backBtn" class="nav-button" style="display:none;">➔</button>
+            <h1>شرح الأربعين النووية - ابن عثيمين</h1>
+            <button id="zoomBtn" class="nav-button">🔍</button>
+        </div>
+
+        <div class="content-area">
+            <!-- List View -->
+            <div id="listView" class="list-view">
+                <!-- Chapters will be populated here -->
+            </div>
+
+            <!-- Detail View -->
+            <div id="detailView" class="detail-view">
+                <div class="detail-header">
+                    <h2 id="detailTitle"></h2>
+                    <button id="bookmarkBtn" class="control-btn" style="width:auto; border-radius:5px; padding: 0 10px;">🔖 حفظ كعلامة</button>
+                </div>
+
+                <div id="hadithText" class="hadith-text selectable"></div>
+
+                <h3 class="explanation-title">الشرح:</h3>
+                <div id="explanationText" class="explanation-text selectable"></div>
+            </div>
+        </div>
+
+        <!-- Audio Controls (Visible only in detail view) -->
+        <div id="audioControls" class="controls" style="display: none;">
+            <button id="playBtn" class="control-btn">▶️</button>
+            <button id="pauseBtn" class="control-btn" style="display:none;">⏸️</button>
+            <button id="stopBtn" class="control-btn">⏹️</button>
+            <button id="highlightBtn" class="control-btn">🖍️</button>
+        </div>
+    </div>
+
+    <script src="cordova.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>
