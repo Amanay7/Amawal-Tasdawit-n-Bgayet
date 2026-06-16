@@ -1,0 +1,197 @@
+/* CSS Variables for theming */
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #34495e;
+    --accent-color: #d4af37; /* Gold accent */
+    --background-color: #fdfdfd;
+    --text-color: #222222;
+    --highlight-color: rgba(212, 175, 55, 0.4);
+    --border-color: #e0e0e0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fallback, Android will use standard Arabic fonts */
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    direction: rtl; /* Enforce RTL */
+    font-size: 18px; /* Base font size */
+    line-height: 1.8;
+}
+
+/* Header */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 15px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.app-header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.app-header button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 5px 10px;
+}
+
+#controls {
+    display: flex;
+    gap: 10px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Main Content */
+#app-content {
+    padding: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* List View */
+#hadith-list, #bookmarks-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#hadith-list li, #bookmarks-list li {
+    background: white;
+    margin-bottom: 15px;
+    padding: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+#hadith-list li:hover, #bookmarks-list li:hover {
+    background-color: #f9f9f9;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+#hadith-list li h3, #bookmarks-list li h3 {
+    margin: 0;
+    color: var(--primary-color);
+}
+
+#bookmarks-section {
+    margin-top: 30px;
+    border-top: 2px solid var(--border-color);
+    padding-top: 20px;
+}
+
+/* Detail View */
+#detail-title {
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 10px;
+    display: inline-block;
+    width: 100%;
+}
+
+/* Audio Controls */
+.audio-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    background: #f0f4f8;
+    padding: 15px;
+    border-radius: 8px;
+    flex-wrap: wrap;
+}
+
+.audio-controls button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.2s;
+}
+
+.audio-controls button:hover {
+    background-color: var(--secondary-color);
+}
+
+#audio-status {
+    width: 100%;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #666;
+    margin-top: 10px;
+}
+
+/* Text Sections */
+.text-section {
+    margin-bottom: 30px;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.text-section h3 {
+    color: var(--accent-color);
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.selectable-text {
+    /* Critical for zoom: prevent horizontal scroll */
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    white-space: pre-wrap; /* Preserve newlines from text */
+    text-align: justify;
+}
+
+/* Highlights */
+.highlight {
+    background-color: var(--highlight-color);
+}
+
+/* Tooltip for Highlights */
+#highlight-tooltip {
+    position: absolute;
+    background: var(--primary-color);
+    color: white;
+    padding: 5px;
+    border-radius: 5px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    z-index: 2000;
+}
+
+#highlight-tooltip button {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 5px 10px;
+}
+
+#highlight-tooltip button:hover {
+    background-color: rgba(255,255,255,0.1);
+}

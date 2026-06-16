@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#2c3e50">
+    <title>الأربعون النووية</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="app-header">
+        <button id="back-btn" class="hidden">العودة</button>
+        <h1 id="app-title">الأربعون النووية</h1>
+        <div id="controls" class="hidden">
+            <button id="zoom-in" title="تكبير النص">A+</button>
+            <button id="zoom-out" title="تصغير النص">A-</button>
+            <button id="bookmark-btn" title="حفظ العلامة">🔖</button>
+        </div>
+    </header>
+
+    <main id="app-content">
+        <!-- List View -->
+        <section id="list-view" class="view">
+            <ul id="hadith-list"></ul>
+            <div id="bookmarks-section">
+                <h2>العلامات المحفوظة</h2>
+                <ul id="bookmarks-list"></ul>
+            </div>
+        </section>
+
+        <!-- Detail View -->
+        <section id="detail-view" class="view hidden">
+            <h2 id="detail-title"></h2>
+
+            <div class="audio-controls">
+                <button id="play-audio">▶ تشغيل</button>
+                <button id="pause-audio">⏸ إيقاف مؤقت</button>
+                <button id="stop-audio">⏹ إيقاف</button>
+                <span id="audio-status"></span>
+            </div>
+
+            <div class="content-container">
+                <div class="text-section">
+                    <h3>نص الحديث</h3>
+                    <p id="hadith-text" class="selectable-text"></p>
+                </div>
+
+                <div class="text-section">
+                    <h3>الشرح (ابن عثيمين)</h3>
+                    <p id="hadith-explanation" class="selectable-text"></p>
+                </div>
+            </div>
+
+            <!-- Tooltip for highlight -->
+            <div id="highlight-tooltip" class="hidden">
+                <button id="btn-highlight">تظليل</button>
+                <button id="btn-remove-highlight">إزالة التظليل</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="cordova.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
