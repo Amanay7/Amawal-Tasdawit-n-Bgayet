@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#1E293B">
+    <title>الأربعون النووية - شرح ابن عثيمين</title>
+    <style>
+        :root {
+            --primary: #1E293B;
+            --secondary: #334155;
+            --accent: #F59E0B;
+            --bg: #F8FAFC;
+            --text: #0F172A;
+            --card-bg: #FFFFFF;
+            --border: #E2E8F0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            font-size: 18px; /* Base font size */
+        }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            padding: 20px;
+            flex-grow: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        #list-view, #detail-view {
+            width: 100%;
+        }
+
+        .hadith-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .hadith-card:active {
+            transform: scale(0.98);
+        }
+
+        .hadith-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .hadith-preview {
+            color: var(--secondary);
+            font-size: 1rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Detail View Styles */
+        .detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 10px;
+        }
+
+        .detail-title {
+            font-size: 1.5em;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .audio-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .audio-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .audio-btn.playing {
+            background-color: #10B981;
+        }
+
+        .content-section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            line-height: 1.8;
+            word-wrap: break-word; /* Ensure text wraps */
+        }
+
+        .section-title {
+            color: var(--accent);
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            border-bottom: 1px dashed var(--border);
+            padding-bottom: 5px;
+        }
+
+        .text-content {
+            font-size: 1em; /* Relative to body */
+        }
+
+        /* Highlighting */
+        .highlighted {
+            background-color: rgba(245, 158, 11, 0.4);
+            border-radius: 3px;
+        }
+
+        /* Bookmark indicator */
+        .bookmark-indicator {
+            color: var(--accent);
+            margin-right: 10px;
+            display: none;
+        }
+
+        .bookmarked .bookmark-indicator {
+            display: inline;
+        }
+
+        /* Utility classes */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Action Menu for highlighting */
+        #action-menu {
+            position: absolute;
+            background: var(--primary);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            display: none;
+            z-index: 1000;
+        }
+
+        #action-menu button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1 id="app-title">الأربعون النووية</h1>
+    <div class="controls">
+        <button class="icon-btn hidden" id="back-btn" onclick="goBack()">🔙</button>
+        <button class="icon-btn" id="bookmark-btn" onclick="toggleBookmark()" title="علامة مرجعية" style="display: none;">🔖</button>
+        <button class="icon-btn" onclick="changeZoom(0.1)" title="تكبير">A+</button>
+        <button class="icon-btn" onclick="changeZoom(-0.1)" title="تصغير">A-</button>
+    </div>
+</header>
+
+<div class="container">
+    <div id="list-view">
+        <!-- Hadith cards will be generated here -->
+    </div>
+
+    <div id="detail-view" class="hidden">
+        <div class="detail-header">
+            <div class="detail-title" id="detail-title">الحديث الأول</div>
+            <div class="audio-controls">
+                <button class="audio-btn" id="play-hadith-btn" onclick="playAudio('hadith')">
+                    🔊 متن
+                </button>
+                <button class="audio-btn" id="play-exp-btn" onclick="playAudio('exp')">
+                    🔊 شرح
+                </button>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <div class="section-title">نص الحديث</div>
+            <div class="text-content" id="hadith-text"></div>
+        </div>
+
+        <div class="content-section">
+            <div class="section-title">شرح ابن عثيمين رحمه الله</div>
+            <div class="text-content" id="hadith-exp"></div>
+        </div>
+    </div>
+</div>
+
+<div id="action-menu">
+    <button onclick="applyHighlight()">تظليل</button>
+</div>
+
+<script src="cordova.js"></script>
+<script>
+    let hadithsData = [];
+    let currentHadithId = null;
+    let currentZoom = 1.0;
+
+    // Audio elements (using HTML5 Audio for browser testing, will adapt for Cordova)
+    let currentAudio = null;
+    let currentAudioType = null;
+    let mediaObj = null;
+
+    // Load data
+    async function loadData() {
+        try {
+            const response = await fetch('data.json');
+            hadithsData = await response.json();
+            renderList();
+            restoreState();
+        } catch (error) {
+            console.error("Error loading data:", error);
+            document.getElementById('list-view').innerHTML = '<p>حدث خطأ في تحميل البيانات.</p>';
+        }
+    }
+
+    function renderList() {
+        const listView = document.getElementById('list-view');
+        listView.innerHTML = '';
+
+        const bookmarks = JSON.parse(localStorage.getItem('arbaeen_bookmarks') || '[]');
+
+        hadithsData.forEach(hadith => {
+            const card = document.createElement('div');
+            card.className = `hadith-card ${bookmarks.includes(hadith.number) ? 'bookmarked' : ''}`;
+            card.onclick = () => showDetail(hadith.number);
+
+            card.innerHTML = `
+                <div class="hadith-title">
+                    <span class="bookmark-indicator">🔖</span>
+                    الحديث ${hadith.number}
+                </div>
+                <div class="hadith-preview">${hadith.text.substring(0, 80)}...</div>
+            `;
+            listView.appendChild(card);
+        });
+    }
+
+    function showDetail(id) {
+        currentHadithId = id;
+        const hadith = hadithsData.find(h => h.number === id);
+        if (!hadith) return;
+
+        document.getElementById('list-view').classList.add('hidden');
+        document.getElementById('detail-view').classList.remove('hidden');
+        document.getElementById('back-btn').classList.remove('hidden');
+        document.getElementById('bookmark-btn').style.display = 'block';
+        document.getElementById('app-title').innerText = `الحديث ${id}`;
+
+        document.getElementById('detail-title').innerText = `الحديث ${id}`;
+
+        // Render text and apply highlights
+        const textContainer = document.getElementById('hadith-text');
+        const expContainer = document.getElementById('hadith-exp');
+
+        textContainer.innerHTML = hadith.text;
+        expContainer.innerHTML = hadith.explanation.replace(/\n/g, '<br>');
+
+        // Hide/Show explanation audio button
+        const playExpBtn = document.getElementById('play-exp-btn');
+        if (hadith.exp_audio) {
+            playExpBtn.style.display = 'flex';
+        } else {
+            playExpBtn.style.display = 'none';
+        }
+
+        updateBookmarkBtn();
+        restoreHighlights(id);
+        stopAudio(); // Stop any playing audio when switching
+    }
+
+    function goBack() {
+        document.getElementById('detail-view').classList.add('hidden');
+        document.getElementById('list-view').classList.remove('hidden');
+        document.getElementById('back-btn').classList.add('hidden');
+        document.getElementById('bookmark-btn').style.display = 'none';
+        document.getElementById('app-title').innerText = 'الأربعون النووية';
+        currentHadithId = null;
+        stopAudio();
+        renderList(); // Refresh list to show bookmark updates
+    }
+
+    function changeZoom(delta) {
+        currentZoom += delta;
+        // Restrict zoom levels
+        if (currentZoom < 0.8) currentZoom = 0.8;
+        if (currentZoom > 2.0) currentZoom = 2.0;
+
+        document.body.style.fontSize = `${18 * currentZoom}px`;
+    }
+
+    // --- Audio ---
+    function getAudioUrl(path) {
+        // In Cordova Android, the path needs to be correct relative to www
+        if (window.cordova) {
+            return cordova.file.applicationDirectory + 'www/' + path;
+        }
+        return path;
+    }
+
+    function playAudio(type) {
+        const hadith = hadithsData.find(h => h.number === currentHadithId);
+        if (!hadith) return;
+
+        let src = type === 'hadith' ? hadith.audio : hadith.exp_audio;
+        if (!src) return;
+
+        const btnId = type === 'hadith' ? 'play-hadith-btn' : 'play-exp-btn';
+        const btn = document.getElementById(btnId);
+
+        // If clicking the same playing audio, stop it
+        if (currentAudioType === type) {
+            stopAudio();
+            return;
+        }
+
+        // Stop current audio if playing something else
+        stopAudio();
+
+        currentAudioType = type;
+        btn.classList.add('playing');
+        btn.innerHTML = '⏹ إيقاف';
+
+        if (window.cordova && window.Media) {
+            // Use Cordova Media Plugin
+            const url = getAudioUrl(src);
+            mediaObj = new Media(url,
+                () => { console.log("Audio Success"); stopAudio(); },
+                (err) => { console.error("Audio Error", err); stopAudio(); }
+            );
+            mediaObj.play();
+        } else {
+            // HTML5 Audio fallback for browser
+            currentAudio = new Audio(src);
+            currentAudio.onended = stopAudio;
+            currentAudio.play().catch(e => {
+                console.error("Audio play failed:", e);
+                stopAudio();
+            });
+        }
+    }
+
+    function stopAudio() {
+        if (mediaObj) {
+            mediaObj.stop();
+            mediaObj.release();
+            mediaObj = null;
+        }
+        if (currentAudio) {
+            currentAudio.pause();
+            currentAudio.currentTime = 0;
+            currentAudio = null;
+        }
+
+        document.getElementById('play-hadith-btn').classList.remove('playing');
+        document.getElementById('play-hadith-btn').innerHTML = '🔊 متن';
+
+        const expBtn = document.getElementById('play-exp-btn');
+        if(expBtn) {
+            expBtn.classList.remove('playing');
+            expBtn.innerHTML = '🔊 شرح';
+        }
+
+        currentAudioType = null;
+    }
+
+    // --- Bookmarks ---
+    function toggleBookmark() {
+        if (!currentHadithId) return;
+        let bookmarks = JSON.parse(localStorage.getItem('arbaeen_bookmarks') || '[]');
+
+        if (bookmarks.includes(currentHadithId)) {
+            bookmarks = bookmarks.filter(id => id !== currentHadithId);
+        } else {
+            bookmarks.push(currentHadithId);
+        }
+
+        localStorage.setItem('arbaeen_bookmarks', JSON.stringify(bookmarks));
+        updateBookmarkBtn();
+    }
+
+    function updateBookmarkBtn() {
+        if (!currentHadithId) return;
+        const bookmarks = JSON.parse(localStorage.getItem('arbaeen_bookmarks') || '[]');
+        const btn = document.getElementById('bookmark-btn');
+        if (bookmarks.includes(currentHadithId)) {
+            btn.style.opacity = '1';
+        } else {
+            btn.style.opacity = '0.5';
+        }
+    }
+
+    // --- Highlighting (Simplified logic for demonstration) ---
+    // In a full app, you'd need robust DOM range serialization.
+    let currentSelectionRange = null;
+
+    document.addEventListener('selectionchange', () => {
+        const selection = window.getSelection();
+        const actionMenu = document.getElementById('action-menu');
+
+        if (selection.toString().length > 0 && currentHadithId) {
+            const range = selection.getRangeAt(0);
+            const rect = range.getBoundingClientRect();
+
+            // Basic check to ensure selection is within our content
+            const detailView = document.getElementById('detail-view');
+            if(detailView.contains(range.commonAncestorContainer)) {
+                currentSelectionRange = range;
+
+                // Show menu above selection
+                actionMenu.style.display = 'block';
+                actionMenu.style.top = `${rect.top + window.scrollY - 40}px`;
+                actionMenu.style.left = `${rect.left + (rect.width/2) - 30}px`;
+            }
+        } else {
+            actionMenu.style.display = 'none';
+        }
+    });
+
+    document.addEventListener('touchend', () => {
+        // Trigger selectionchange on touch devices
+        setTimeout(() => {
+            document.dispatchEvent(new Event('selectionchange'));
+        }, 100);
+    });
+
+    function applyHighlight() {
+        if (!currentSelectionRange || !currentHadithId) return;
+
+        const span = document.createElement('span');
+        span.className = 'highlighted';
+        currentSelectionRange.surroundContents(span);
+
+        window.getSelection().removeAllRanges();
+        document.getElementById('action-menu').style.display = 'none';
+
+        saveHighlights(currentHadithId);
+    }
+
+    function saveHighlights(id) {
+        const textHtml = document.getElementById('hadith-text').innerHTML;
+        const expHtml = document.getElementById('hadith-exp').innerHTML;
+
+        let highlights = JSON.parse(localStorage.getItem('arbaeen_highlights') || '{}');
+        highlights[id] = { text: textHtml, exp: expHtml };
+        localStorage.setItem('arbaeen_highlights', JSON.stringify(highlights));
+    }
+
+    function restoreHighlights(id) {
+        let highlights = JSON.parse(localStorage.getItem('arbaeen_highlights') || '{}');
+        if (highlights[id]) {
+            document.getElementById('hadith-text').innerHTML = highlights[id].text;
+            document.getElementById('hadith-exp').innerHTML = highlights[id].exp;
+        }
+    }
+
+    function restoreState() {
+        // could restore last viewed hadith, etc.
+    }
+
+    // Init
+    document.addEventListener('deviceready', () => {
+        console.log("Cordova ready");
+        loadData();
+    }, false);
+
+    // For browser testing
+    if(!window.cordova) {
+        window.onload = loadData;
+    }
+
+</script>
+</body>
+</html>
