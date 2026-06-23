@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: gap: https://ssl.gstatic.com 'unsafe-eval' 'unsafe-inline'; media-src *; img-src 'self' data: content:;">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="msapplication-tap-highlight" content="no">
+    <title>شرح الأربعين النووية</title>
+    <link rel="stylesheet" href="css/index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <button id="back-btn" class="hidden">&#8594; عودة</button>
+            <h1 id="header-title">شرح الأربعين النووية</h1>
+            <div class="controls">
+                <button id="zoom-out" title="تصغير الخط">A-</button>
+                <button id="zoom-in" title="تكبير الخط">A+</button>
+            </div>
+        </header>
+
+        <main id="content">
+            <div id="loading" class="center-text">جاري التحميل...</div>
+            <ul id="chapter-list" class="hidden"></ul>
+            <div id="hadith-view" class="hidden">
+                <div class="hadith-header">
+                    <h2 id="hadith-title"></h2>
+                    <button id="bookmark-btn" class="bookmark-btn" title="حفظ كعلامة مرجعية">&#9734;</button>
+                </div>
+
+                <div class="audio-player">
+                    <button id="play-btn" class="btn">&#9658; تشغيل الصوت</button>
+                    <button id="pause-btn" class="btn hidden">&#10074;&#10074; إيقاف مؤقت</button>
+                    <button id="stop-btn" class="btn hidden">&#9209; إيقاف</button>
+                    <div id="audio-status" class="audio-status"></div>
+                </div>
+
+                <div class="text-content">
+                    <h3 class="section-title">نص الحديث</h3>
+                    <div id="hadith-text" class="arabic-text"></div>
+
+                    <h3 class="section-title">الشرح (لابن عثيمين رحمه الله)</h3>
+                    <div id="hadith-explanation" class="arabic-text"></div>
+                </div>
+            </div>
+            <div id="bookmarks-view" class="hidden">
+                <h2>العلامات المرجعية</h2>
+                <ul id="bookmarks-list"></ul>
+            </div>
+        </main>
+
+        <footer>
+            <nav>
+                <button id="nav-home" class="active">الفهرس</button>
+                <button id="nav-bookmarks">المفضلة</button>
+            </nav>
+        </footer>
+    </div>
+
+    <!-- Context Menu for Highlighting -->
+    <div id="highlight-menu" class="hidden">
+        <button id="highlight-btn">تظليل</button>
+        <button id="remove-highlight-btn">إزالة التظليل</button>
+    </div>
+
+    <script src="cordova.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>
