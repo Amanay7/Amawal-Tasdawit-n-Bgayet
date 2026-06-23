@@ -1,0 +1,212 @@
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #34495e;
+    --accent-color: #d35400;
+    --bg-color: #fcfcfc;
+    --text-color: #333;
+    --highlight-color: rgba(241, 196, 15, 0.4);
+    --border-color: #e0e0e0;
+    --base-font-size: 18px;
+}
+
+body {
+    font-family: 'Amiri', serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    font-size: var(--base-font-size);
+    -webkit-touch-callout: none;
+    -webkit-text-size-adjust: none;
+    -webkit-user-select: none;
+    user-select: none;
+    line-height: 1.8;
+}
+
+#app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    z-index: 10;
+}
+
+h1 {
+    margin: 0;
+    font-size: 1.2rem;
+    text-align: center;
+    flex-grow: 1;
+}
+
+button {
+    background: none;
+    border: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    padding: 5px 10px;
+}
+
+.controls button, #back-btn {
+    background-color: rgba(255,255,255,0.1);
+    border-radius: 4px;
+    margin: 0 5px;
+}
+
+main {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 15px;
+    word-wrap: break-word; /* Prevents horizontal scrolling */
+}
+
+footer {
+    background-color: #f1f1f1;
+    border-top: 1px solid var(--border-color);
+    padding: 10px;
+}
+
+nav {
+    display: flex;
+    justify-content: space-around;
+}
+
+nav button {
+    padding: 10px 20px;
+    color: var(--secondary-color);
+    font-weight: bold;
+}
+
+nav button.active {
+    color: var(--accent-color);
+    border-bottom: 2px solid var(--accent-color);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.center-text {
+    text-align: center;
+    margin-top: 50px;
+}
+
+/* Lists */
+#chapter-list, #bookmarks-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#chapter-list li, #bookmarks-list li {
+    padding: 15px;
+    border-bottom: 1px solid var(--border-color);
+    cursor: pointer;
+    background-color: white;
+    margin-bottom: 5px;
+    border-radius: 5px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+/* Hadith View */
+.hadith-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 10px;
+}
+
+.hadith-header h2 {
+    margin: 0;
+    color: var(--primary-color);
+}
+
+.bookmark-btn {
+    font-size: 1.5rem;
+    color: #ccc;
+    transition: color 0.3s;
+}
+
+.bookmark-btn.active {
+    color: #f1c40f;
+}
+
+.section-title {
+    color: var(--accent-color);
+    margin-top: 20px;
+    margin-bottom: 10px;
+    border-right: 4px solid var(--accent-color);
+    padding-right: 10px;
+}
+
+.arabic-text {
+    text-align: justify;
+    -webkit-user-select: text;
+    user-select: text;
+    white-space: pre-wrap;
+}
+
+.highlighted {
+    background-color: var(--highlight-color);
+    border-radius: 3px;
+}
+
+/* Audio Player */
+.audio-player {
+    background-color: #eee;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn {
+    background-color: var(--secondary-color);
+    color: white;
+    border-radius: 4px;
+    padding: 8px 15px;
+}
+
+.audio-status {
+    font-size: 0.9em;
+    color: #666;
+    flex-grow: 1;
+    text-align: left;
+}
+
+/* Highlight Menu */
+#highlight-menu {
+    position: absolute;
+    background: white;
+    border: 1px solid #ccc;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    border-radius: 4px;
+    padding: 5px;
+    z-index: 1000;
+}
+
+#highlight-menu button {
+    display: block;
+    width: 100%;
+    text-align: right;
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+}
+
+#highlight-menu button:last-child {
+    border-bottom: none;
+}
