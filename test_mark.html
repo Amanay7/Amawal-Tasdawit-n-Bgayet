@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js"></script>
+</head>
+<body>
+<div id="ctx">Hello world this is a test. <p>Paragraph here.</p></div>
+<script>
+window.onload = function() {
+    var instance = new Mark(document.getElementById("ctx"));
+    instance.markRanges([{start: 0, length: 5}, {start: 12, length: 4}]);
+    console.log(document.getElementById("ctx").innerHTML);
+};
+</script>
+</body>
+</html>

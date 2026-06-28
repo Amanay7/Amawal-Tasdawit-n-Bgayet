@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <!-- Content Security Policy -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: gap: https://ssl.gstatic.com 'unsafe-eval'; style-src 'self' 'unsafe-inline'; media-src *; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data: content:;">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="msapplication-tap-highlight" content="no">
+    <title>شرح الأربعين النووية لإبن عثيمين</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            word-wrap: break-word; /* Prevent horizontal scrolling */
+        }
+        header {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        h1 { margin: 0; font-size: 1.5rem; }
+        .container {
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .chapter-card {
+            background: #fff;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .chapter-card:hover {
+            transform: translateY(-2px);
+        }
+        .chapter-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2980b9;
+        }
+        #content-view {
+            display: none;
+        }
+        .back-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        button {
+            padding: 10px 15px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: #3498db;
+            color: white;
+        }
+        button:disabled {
+            background-color: #95a5a6;
+        }
+        .highlighted {
+            background-color: #f1c40f;
+        }
+        .content-text {
+            font-size: 1.2rem;
+            white-space: pre-wrap;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        #bookmarks-view {
+            display: none;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>شرح الأربعين النووية لإبن عثيمين</h1>
+    <div class="nav-buttons">
+        <button id="nav-home">الرئيسية</button>
+        <button id="nav-bookmarks">العلامات المرجعية</button>
+    </div>
+</header>
+
+<div class="container" id="main-view">
+    <div id="chapters-list"></div>
+</div>
+
+<div class="container" id="bookmarks-view">
+    <h2>العلامات المرجعية</h2>
+    <div id="bookmarks-list"></div>
+</div>
+
+<div class="container" id="content-view">
+    <button class="back-btn" id="back-btn">العودة</button>
+    <div class="controls">
+        <button id="play-audio">تشغيل الصوت</button>
+        <button id="pause-audio">إيقاف مؤقت</button>
+        <button id="stop-audio">إيقاف الصوت</button>
+        <button id="highlight-btn">تمييز النص المحدد</button>
+        <button id="clear-highlight-btn">مسح التمييز</button>
+        <button id="bookmark-btn">إضافة علامة مرجعية</button>
+        <button id="zoom-in">توسيع النص (+)</button>
+        <button id="zoom-out">تصغير النص (-)</button>
+    </div>
+    <div id="current-content" class="content-text"></div>
+</div>
+
+<script src="cordova.js"></script>
+<script src="js/mark.min.js"></script>
+<script>
+    let appData = [];
+    let currentHadith = null;
+    let media = null;
+    let bookmarks = JSON.parse(localStorage.getItem('arbaeen_bookmarks') || '[]');
+    // Store highlight ranges as array of objects {start: number, length: number} for each hadith id
+    let highlights = JSON.parse(localStorage.getItem('arbaeen_highlights_v2') || '{}');
+    let currentZoom = 1.2;
+    let markInstance = null;
+
+    document.addEventListener('deviceready', onDeviceReady, false);
+
+    // Also init for browser testing if cordova is not present
+    if (!window.cordova) {
+        window.addEventListener('load', onDeviceReady);
+    }
+
+    function onDeviceReady() {
+        fetchData();
+        setupEventListeners();
+    }
+
+    function getBasePath() {
+        let path = window.location.pathname;
+        path = path.replace(/\/index\.html$/, '');
+        return path;
+    }
+
+    function fetchData() {
+        fetch('data.json')
+            .then(response => response.json())
+            .then(data => {
+                appData = data;
+                renderChapters();
+                renderBookmarks();
+            })
+            .catch(error => console.error('Error loading data:', error));
+    }
+
+    function renderChapters() {
+        const list = document.getElementById('chapters-list');
+        list.innerHTML = '';
+        appData.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'chapter-card';
+            card.innerHTML = `<div class="chapter-title">${item.title}</div>`;
+            card.onclick = () => openHadith(item);
+            list.appendChild(card);
+        });
+    }
+
+    function renderBookmarks() {
+        const list = document.getElementById('bookmarks-list');
+        list.innerHTML = '';
+        if (bookmarks.length === 0) {
+            list.innerHTML = '<p>لا توجد علامات مرجعية.</p>';
+            return;
+        }
+        bookmarks.forEach(id => {
+            const item = appData.find(d => d.id === id);
+            if (item) {
+                const card = document.createElement('div');
+                card.className = 'chapter-card';
+                card.innerHTML = `<div class="chapter-title">${item.title}</div>`;
+                card.onclick = () => openHadith(item);
+                list.appendChild(card);
+            }
+        });
+    }
+
+    function openHadith(item) {
+        currentHadith = item;
+        document.getElementById('main-view').style.display = 'none';
+        document.getElementById('bookmarks-view').style.display = 'none';
+        document.getElementById('content-view').style.display = 'block';
+
+        let contentHtml = `<h2>${item.title}</h2>
+                           <h3>نص الحديث</h3>
+                           <p>${item.text}</p>
+                           <h3>الشرح</h3>
+                           <p>${item.explanation}</p>`;
+
+        const contentDiv = document.getElementById('current-content');
+        contentDiv.innerHTML = contentHtml;
+        contentDiv.style.fontSize = currentZoom + 'rem';
+
+        markInstance = new Mark(contentDiv);
+        restoreHighlights(item.id);
+
+        updateBookmarkButton();
+        if (media) {
+            media.stop();
+            media.release();
+            media = null;
+        }
+    }
+
+    function setupEventListeners() {
+        document.getElementById('back-btn').onclick = () => {
+            document.getElementById('content-view').style.display = 'none';
+            document.getElementById('main-view').style.display = 'block';
+            if (media) {
+                media.stop();
+            }
+        };
+
+        document.getElementById('nav-home').onclick = () => {
+            document.getElementById('content-view').style.display = 'none';
+            document.getElementById('bookmarks-view').style.display = 'none';
+            document.getElementById('main-view').style.display = 'block';
+            if (media) media.stop();
+        };
+
+        document.getElementById('nav-bookmarks').onclick = () => {
+            document.getElementById('content-view').style.display = 'none';
+            document.getElementById('main-view').style.display = 'none';
+            document.getElementById('bookmarks-view').style.display = 'block';
+            renderBookmarks();
+            if (media) media.stop();
+        };
+
+        document.getElementById('play-audio').onclick = playAudio;
+        document.getElementById('pause-audio').onclick = () => { if (media) media.pause(); };
+        document.getElementById('stop-audio').onclick = () => { if (media) media.stop(); };
+
+        document.getElementById('bookmark-btn').onclick = toggleBookmark;
+
+        document.getElementById('zoom-in').onclick = () => {
+            currentZoom += 0.2;
+            document.getElementById('current-content').style.fontSize = currentZoom + 'rem';
+        };
+
+        document.getElementById('zoom-out').onclick = () => {
+            if (currentZoom > 0.8) {
+                currentZoom -= 0.2;
+                document.getElementById('current-content').style.fontSize = currentZoom + 'rem';
+            }
+        };
+
+        // Text highlighting for touch devices
+        document.getElementById('highlight-btn').onclick = highlightSelection;
+        document.getElementById('clear-highlight-btn').onclick = clearHighlights;
+    }
+
+    function playAudio() {
+        if (!currentHadith || !currentHadith.audio) return;
+
+        if (media) {
+            media.play();
+            return;
+        }
+
+        let src = currentHadith.audio;
+
+        if (window.cordova) {
+            let path = window.location.pathname;
+            path = path.replace(/\/index\.html$/, '');
+            src = path + '/' + src;
+
+            media = new Media(src,
+                () => console.log('Audio Success'),
+                (err) => console.error('Audio Error', err)
+            );
+            media.play();
+        } else {
+            media = new Audio(src);
+            media.play();
+            media.stop = function() {
+                this.pause();
+                this.currentTime = 0;
+            };
+        }
+    }
+
+    function toggleBookmark() {
+        if (!currentHadith) return;
+        const index = bookmarks.indexOf(currentHadith.id);
+        if (index > -1) {
+            bookmarks.splice(index, 1);
+        } else {
+            bookmarks.push(currentHadith.id);
+        }
+        localStorage.setItem('arbaeen_bookmarks', JSON.stringify(bookmarks));
+        updateBookmarkButton();
+        renderBookmarks();
+    }
+
+    function updateBookmarkButton() {
+        const btn = document.getElementById('bookmark-btn');
+        if (bookmarks.includes(currentHadith.id)) {
+            btn.innerText = 'إزالة العلامة المرجعية';
+            btn.style.backgroundColor = '#e67e22';
+        } else {
+            btn.innerText = 'إضافة علامة مرجعية';
+            btn.style.backgroundColor = '#3498db';
+        }
+    }
+
+    // Gets offset of a node within the parent container text
+    function getSelectionOffsetRelativeTo(parentElement, currentNode, currentOffset) {
+        let offset = 0;
+        const walker = document.createTreeWalker(parentElement, NodeFilter.SHOW_TEXT, null, false);
+        let node;
+        while ((node = walker.nextNode())) {
+            if (node === currentNode) {
+                return offset + currentOffset;
+            }
+            offset += node.nodeValue.length;
+        }
+        return offset;
+    }
+
+    function highlightSelection() {
+        if (!currentHadith || !markInstance) return;
+
+        const selection = window.getSelection();
+        if (selection.isCollapsed || selection.rangeCount === 0) return;
+
+        const contentDiv = document.getElementById('current-content');
+
+        // Ensure selection is within contentDiv
+        let node = selection.anchorNode;
+        let withinContent = false;
+        while (node) {
+            if (node === contentDiv) {
+                withinContent = true;
+                break;
+            }
+            node = node.parentNode;
+        }
+        if (!withinContent) return;
+
+        // Calculate absolute start and length
+        let start = getSelectionOffsetRelativeTo(contentDiv, selection.anchorNode, selection.anchorOffset);
+        let end = getSelectionOffsetRelativeTo(contentDiv, selection.focusNode, selection.focusOffset);
+
+        if (start > end) {
+            let temp = start;
+            start = end;
+            end = temp;
+        }
+
+        let length = end - start;
+
+        if (!highlights[currentHadith.id]) {
+            highlights[currentHadith.id] = [];
+        }
+
+        // Add to highlights list
+        highlights[currentHadith.id].push({start: start, length: length});
+
+        // Save and apply
+        saveHighlights();
+        applyHighlights();
+
+        selection.removeAllRanges();
+    }
+
+    function saveHighlights() {
+        localStorage.setItem('arbaeen_highlights_v2', JSON.stringify(highlights));
+    }
+
+    function applyHighlights() {
+        if (!currentHadith || !markInstance) return;
+        markInstance.unmark();
+        const ranges = highlights[currentHadith.id] || [];
+        if (ranges.length > 0) {
+            markInstance.markRanges(ranges, {
+                className: 'highlighted'
+            });
+        }
+    }
+
+    function restoreHighlights(id) {
+        applyHighlights();
+    }
+
+    function clearHighlights() {
+        if (!currentHadith) return;
+        highlights[currentHadith.id] = [];
+        saveHighlights();
+        applyHighlights();
+    }
+</script>
+
+</body>
+</html>
