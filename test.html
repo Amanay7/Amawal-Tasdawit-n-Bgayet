@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Test</title></head>
+<body>
+<div id="container">
+    <div id="text">Hello world this is a test.</div>
+</div>
+<script>
+    function getAbsoluteOffset(container, node) {
+        let offset = 0;
+        let done = false;
+        function traverse(currentNode) {
+            if(done) return;
+            if(currentNode === node) {
+                done = true;
+                return;
+            }
+            if(currentNode.nodeType === Node.TEXT_NODE) {
+                offset += currentNode.length;
+            } else {
+                for(let i=0; i < currentNode.childNodes.length; i++) {
+                    traverse(currentNode.childNodes[i]);
+                }
+            }
+        }
+        traverse(container);
+        return offset;
+    }
+    const container = document.getElementById('container');
+    const textNode = document.getElementById('text').firstChild;
+    console.log("Offset should be positive:", getAbsoluteOffset(container, textNode));
+</script>
+</body>
+</html>
