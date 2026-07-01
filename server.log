@@ -1,0 +1,13 @@
+127.0.0.1 - - [01/Jul/2026 05:23:48] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [01/Jul/2026 05:23:48] code 404, message File not found
+127.0.0.1 - - [01/Jul/2026 05:23:48] "GET /cordova.js HTTP/1.1" 404 -
+127.0.0.1 - - [01/Jul/2026 05:23:49] "GET /data.json HTTP/1.1" 200 -
+127.0.0.1 - - [01/Jul/2026 05:24:23] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [01/Jul/2026 05:24:23] code 404, message File not found
+127.0.0.1 - - [01/Jul/2026 05:24:23] "GET /cordova.js HTTP/1.1" 404 -
+127.0.0.1 - - [01/Jul/2026 05:24:23] "GET /data.json HTTP/1.1" 200 -
+127.0.0.1 - - [01/Jul/2026 05:30:08] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [01/Jul/2026 05:30:08] "GET /mark.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [01/Jul/2026 05:30:08] code 404, message File not found
+127.0.0.1 - - [01/Jul/2026 05:30:08] "GET /cordova.js HTTP/1.1" 404 -
+127.0.0.1 - - [01/Jul/2026 05:30:08] "GET /data.json HTTP/1.1" 200 -
